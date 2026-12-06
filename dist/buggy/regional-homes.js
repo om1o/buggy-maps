@@ -74,6 +74,7 @@ const copy = {
   showRecord: ['Show property record', 'Ver registro de la propiedad'],
   mapFiltered: ['Map area applied.', 'Filtro del mapa aplicado.'],
   empty: ['No matching homes.', 'No se encontraron viviendas.'],
+  emptyMore: ['More records may match. Select Next to continue.', 'Puede haber más resultados. Selecciona Siguiente para continuar.'],
   noRecords: ['Property records have yet to be loaded for this region.', 'Todavía no hay registros de propiedades cargados para esta región.'],
   noLiveSearch: ['Live listing search is unavailable for this region.', 'La búsqueda de anuncios actualizados no está disponible en esta región.'],
   loading: ['Loading property records…', 'Cargando registros de propiedades…'],
@@ -331,6 +332,7 @@ function renderFeed() {
 function resultsMessage(count) {
   if (!count && filters.mode === 'for-sale' && payload.listingStatus !== 'available') return t('noLiveSearch');
   if (!count && !payload.coverage.some(entry => entry.records > 0)) return t('noRecords');
+  if (!count && payload.nextCursor) return t('emptyMore');
   if (!count) return t('empty');
   const formatted = formatCount(count);
   if (language === 'es') return count === 1 ? '1 vivienda en esta página.' : `${formatted} viviendas en esta página.`;

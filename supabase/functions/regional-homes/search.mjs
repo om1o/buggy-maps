@@ -1,3 +1,5 @@
+import { packedCursor, searchPacked } from './packed.mjs';
+
 const listingLinks = {
   'ny-metro': [{ label: 'OneKey MLS', url: 'https://www.onekeymls.com/' }, { label: 'Citysnap', url: 'https://www.citysnap.com/' }],
   broward: [{ label: 'South Florida MLS', url: 'https://www.sfpropertysearch.com/en' }],
@@ -51,13 +53,15 @@ export function searchArgs(params) {
   return { p_region, p_mode, p_property_type, p_terms, p_after, p_limit, p_bounds };
 }
 
-export async function handleRegionalSearch(request, { url, serviceRole, fetchImpl = fetch }) {
+export async function handleRegionalSearch(request, { url, serviceRole, snapshotPrefix, fetchImpl = fetch }) {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
   if (request.method !== 'GET') return json({ error: 'Use GET for property search.' }, 405);
   const params = new URL(request.url).searchParams;
   let args;
+  let cursor;
   try {
     args = searchArgs(params);
+    if (snapshotPrefix) cursor = packedCursor(args.p_after);
   } catch (error) {
     return json({ error: error.message }, 400);
   }
@@ -65,6 +69,10 @@ export async function handleRegionalSearch(request, { url, serviceRole, fetchImp
   if (!url || !serviceRole) return unavailable();
 
   try {
+    if (snapshotPrefix) {
+      const data = await searchPacked(args, cursor, { url, serviceRole, snapshotPrefix, fetchImpl });
+      return json({ ...data, listingLinks: listingLinks[args.p_region] });
+    }
     const result = await fetchImpl(`${url}/rest/v1/rpc/buggy_search_regional_homes`, {
       method: 'POST',
       headers: { apikey: serviceRole, Authorization: `Bearer ${serviceRole}`, 'Content-Type': 'application/json' },

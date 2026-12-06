@@ -80,7 +80,8 @@ def main():
                 subprocess.run(["node", f"scripts/verify-{name}.mjs"], cwd=app, check=True)
             subprocess.run([sys.executable, "-B", str(ROOT / "scripts/verify-regional-homes.py")], check=True)
             subprocess.run(["node", str(ROOT / "scripts/verify-regional-supabase.mjs")], check=True)
-            print(f"Passed all {len(CHECKS) + 2} verification scripts.")
+            subprocess.run(["node", "--test", str(ROOT / "scripts/verify-regional-packed.mjs")], check=True)
+            print(f"Passed all {len(CHECKS) + 3} verification scripts.")
             return
         handler = partial(BuggyHandler, directory=str(app / "dist"), regional_db=args.regional_db)
         server = resources.enter_context(ThreadingHTTPServer(("127.0.0.1", 0), handler))
