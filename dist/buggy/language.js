@@ -36,6 +36,7 @@ Expand property card|Ampliar ficha de la propiedad
 Collapse property card|Contraer ficha de la propiedad
 Miami property atlas|Atlas de propiedades de Miami
 Explore Miami homes|Explora las viviendas de Miami
+New York and Fort Lauderdale homes|Viviendas en Nueva York y Fort Lauderdale
 Tap a cluster to zoom in, then choose a home.|Toca un grupo para acercarte y elige una vivienda.
 About the collection|Acerca de la colección
 searchable property records|registros de propiedades disponibles
@@ -367,7 +368,7 @@ function translateLink(element) {
   if(!href || href.startsWith('#')) return;
   let target;
   try {target=new URL(href,location.href);} catch {return;}
-  if(target.origin!==location.origin || target.pathname!==location.pathname && !target.pathname.endsWith('/buggy/') && !target.pathname.includes('/buggy/service/')) return;
+  if(target.origin!==location.origin || target.pathname!==location.pathname && !target.pathname.endsWith('/buggy/') && !target.pathname.endsWith('/buggy/regional-homes.html') && !target.pathname.includes('/buggy/service/')) return;
   if(active==='es' && !target.searchParams.has('lang')) target.searchParams.set('lang','es');
   else if(active==='en' && target.searchParams.get('lang')==='es') target.searchParams.delete('lang');
   else return;

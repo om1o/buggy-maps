@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Explore public residential property records and available listings in the New York metro and Greater Fort Lauderdale areas.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Regional homes | Buggy Maps</title>
+  <link rel="icon" href="./assets/buggy-icon.png">
+  <link rel="stylesheet" href="./client-brief.css">
+  <link rel="stylesheet" href="./map-assets/leaflet.css">
+  <link rel="stylesheet" href="./regional-homes.css">
+  <script defer src="./map-assets/leaflet.js"></script>
+  <script type="module" src="./regional-homes.js"></script>
+</head>
+<body data-own-language>
+  <a class="skip-link" href="#main" data-word="skip">Skip to regional home search</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a id="home-link" href="./" aria-label="Buggy Maps" class="brand"><img class="logo" src="./assets/buggy-logo.png" width="287" height="100" alt="Buggy"><span>Maps</span></a>
+      <nav class="top-actions" data-label="navigation" aria-label="Main navigation">
+        <a id="miami-link" href="./" data-word="miami">Miami map</a>
+        <button id="language" type="button" lang="es">Español</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title" data-word="title">Explore regional homes</h1>
+      <p data-word="intro">Search public property records in the New York metro and Greater Fort Lauderdale. See current asking prices where verified listings are available.</p>
+    </section>
+
+    <form class="home-filters" id="home-filters" role="search" data-label="filters" aria-label="Search regional homes">
+      <label for="region"><span data-word="region">Region</span>
+        <select name="region" id="region">
+          <option value="ny-metro" data-word="nyMetro">New York Metro</option>
+          <option value="broward" data-word="broward">Greater Fort Lauderdale</option>
+        </select>
+      </label>
+      <label for="query" class="query-field"><span data-word="query">Address, city or ZIP</span>
+        <input type="search" name="q" id="query" autocomplete="off" spellcheck="false" enterkeyhint="search" maxlength="160">
+      </label>
+      <label for="property-type"><span data-word="propertyType">Property type</span>
+        <select name="propertyType" id="property-type">
+          <option value="" data-word="anyType">All types</option>
+          <option value="single_family" data-word="single_family">Single-family</option>
+          <option value="townhouse" data-word="townhouse">Townhouse</option>
+          <option value="condo" data-word="condo">Condo</option>
+          <option value="coop" data-word="coop">Co-op</option>
+          <option value="multifamily" data-word="multifamily">Multifamily</option>
+          <option value="residential" data-word="residential">Other residential</option>
+        </select>
+      </label>
+      <button class="primary" type="submit" data-word="search">Search</button>
+      <fieldset class="modes">
+        <legend class="visually-hidden" data-word="listingFilter">Listing filter</legend>
+        <label><input type="radio" name="mode" value="all" checked><span data-word="allHomes">All homes</span></label>
+        <label><input type="radio" name="mode" value="for-sale"><span data-word="forSale">For sale</span></label>
+      </fieldset>
+    </form>
+    <section id="feed-notice" class="feed-notice" aria-labelledby="feed-title" hidden>
+      <h2 id="feed-title">Live listings unavailable</h2>
+      <p id="feed-explanation" hidden></p>
+      <ul id="listing-links"></ul>
+    </section>
+
+    <div class="home-workspace">
+      <section class="map-panel" aria-labelledby="map-title">
+        <div class="section-head">
+          <h2 id="map-title" data-word="map">Map</h2>
+          <div class="map-actions">
+            <button id="search-map" type="button" data-word="searchArea" disabled>Search this area</button>
+            <button id="clear-map" type="button" data-word="clearArea" hidden>Clear map area</button>
+          </div>
+        </div>
+        <div id="home-map" role="region" data-label="mapLabel" aria-label="Map of property results"></div>
+        <p id="map-note" class="status" data-word="mapNote">Pins show mapped records on this page.</p>
+      </section>
+
+      <section class="result-panel" aria-labelledby="results-title">
+        <div class="section-head">
+          <h2 id="results-title" data-word="results" tabindex="-1">Results</h2>
+          <a class="coverage-jump" href="#coverage" data-word="seeCoverage">View data coverage</a>
+        </div>
+        <p class="status" role="status" id="result-status"></p>
+        <button id="retry" type="button" data-word="retry" hidden>Try again</button>
+        <ol id="home-results" class="home-results"></ol>
+        <nav id="pager" class="pager" data-label="pagination" aria-label="Results pages" hidden>
+          <button id="previous" type="button" data-word="previous">Previous</button>
+          <span id="page-number"></span>
+          <button id="next" type="button" data-word="next">Next</button>
+        </nav>
+      </section>
+    </div>
+    <details id="coverage" class="coverage">
+      <summary data-word="coverage">Data coverage and sources</summary>
+      <p data-word="coverageNote">Counts reflect the latest import in each county. A single record may represent a parcel, building or unit. Only records with a known location appear on the map.</p>
+      <table>
+        <thead><tr><th scope="col" data-word="county">County</th><th scope="col" data-word="records">Records</th><th scope="col" data-word="mapped">Mapped</th></tr></thead>
+        <tbody id="coverage-rows"></tbody>
+      </table>
+    </details>
+    <noscript><p>Enable JavaScript to search and browse regional homes.</p></noscript>
+  </main>
+</body>
+</html>

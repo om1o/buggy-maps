@@ -74,3 +74,16 @@ Run `node scripts/verify-home-choice.mjs` to reproduce the updated column. The s
 Independent Playwright walkthroughs used local Chromium 149.0.7827.55 and its touch emulation. English and Spanish passed at widths of 320, 390 and 430 CSS pixels. Both choices remained readable, explicit selection worked, and the home stayed out of the browser address bar. There was no horizontal overflow or uncaught page error in those runs. On the main search form, an exact building with a separate unit displayed both results. An exact, unique street address still opened directly.
 
 In both languages, the public Coconut Grove example displayed 1.6 miles and four minutes. An 8:00 a.m. arrival and 12-minute parking buffer gave a 7:44 a.m. departure. A fresh browser context opened a school-only link with Coconut Grove Elementary and Ponce de Leon Middle. The link and recipient view omitted the home and arrival plan. These runs blocked external providers. Physical devices, native share sheets, caregiver studies, operator confirmations and bookings remain unverified.
+
+## Regional homes verification, December 6, 2026
+
+| Region | Residential records | Records with map points |
+| --- | ---: | ---: |
+| New York Metro, nine counties | 2,179,235 | 2,097,488 |
+| Broward County | 679,573 | 679,274 |
+
+The New York acquisition includes 252,130 separately assessed NYC condo units. The NYC data has 34,203 supported recorded sale amounts. Broward has 46,185 qualified recorded sale prices with source month. Official parcel and address-point matches supply coordinates. Records without confirmed coordinates remain searchable.
+
+The local index matched the full import counts for all ten jurisdictions. Twenty records per jurisdiction were compared with the source imports, for 200 matched records. Live browser searches on the local index returned mapped records for Queens ZIP 11375 and Fort Lauderdale.
+
+The portable app passed the existing Miami suite and separate regional search and listing tests. Chromium checks covered the local browser flow and English and Spanish at 320, 390, and 430 CSS pixels using fixtures for positive listing scenarios. The Supabase migration, permissions and query logic passed in isolated PostgreSQL in PGlite. Hosted acceptance requires a staging project. Current regional asking prices require approved live feeds. [Sources and reproduction steps](docs/REGIONAL-HOMES.md)

@@ -1,2 +1,5 @@
 [functions.buggy-maps-mcp]
 verify_jwt = false
+
+[functions.regional-homes]
+verify_jwt = false
